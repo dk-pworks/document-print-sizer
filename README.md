@@ -1,5 +1,7 @@
 # Document Print Sizer
 
+**By DK PWORKS**
+
 **Turn photos of ID cards and documents into print-ready A4 PDFs — correctly sized, straightened, and centred, ready to print at 100%.**
 
 Document Print Sizer is an agent skill and command-line tool for print shops, service centres, and anyone who regularly prints photographed documents. Give it one or more images; it removes the extra background, fixes each document corner by corner (the same idea as Photoshop's Free Transform with Ctrl-dragged corners), corrects colour so text reads clearly, and lays everything out in the middle of an A4 page.

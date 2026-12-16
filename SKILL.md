@@ -1,5 +1,6 @@
 ---
 name: document-print-sizer
+author: DK PWORKS
 description: Turn photos of ID cards and documents into print-ready A4 PDFs. Use whenever a user provides image(s) of an ID card, meter/utility card, certificate, form, practice sheet, prescription, or any document and wants it sized for printing. Handles corner-by-corner perspective correction, background removal, card sizing with a small surrounding margin, tight page-document cropping, white-paper whitening, colour correction for text visibility, and automatic organisation of multiple documents.
 ---
 
