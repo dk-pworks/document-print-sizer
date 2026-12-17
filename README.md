@@ -1,6 +1,6 @@
 # Document Print Sizer
 
-**By DK PWORKS**
+**By DK PWORKS** · Version 1.1.0 · [Changelog](CHANGELOG.md)
 
 **Turn photos of ID cards and documents into print-ready A4 PDFs — correctly sized, straightened, and centred, ready to print at 100%.**
 
@@ -70,8 +70,9 @@ Print the resulting PDF at **100% / Actual size** (not "Fit to page").
 
 | Option | Description |
 | --- | --- |
-| `--preset id-card` | Card sizing: 80 mm wide, standard card aspect ratio, 1.5 mm surrounding, 4 mm gap |
+| `--preset id-card` | Card sizing: 80 mm wide, standard card aspect ratio, 1.5 mm surrounding, 4 mm gap (`nid` is accepted as an alias) |
 | `--width-mm N` | Print width in millimetres for page documents |
+| `--target-aspect N` | Known width/height ratio of the document, to undo foreshortening (set automatically by the card preset) |
 | `--auto-whiten` | Whiten the background only if it looks like white paper |
 | `--whiten` | Always whiten the background |
 | `--tight` | Report outside area on each edge of a page document |
@@ -81,6 +82,39 @@ Print the resulting PDF at **100% / Actual size** (not "Fit to page").
 | `--gap-mm N` | Gap between stacked items (default 4 mm) |
 | `--surround-mm N` | Surrounding margin taken around a card |
 | `--preview file.jpg` | Write a preview image for every page |
+
+## Examples
+
+Synthetic, fictional sample images (no real personal data) and worked
+commands with expected output live in [`examples/`](examples/README.md):
+
+```bash
+python scripts/document_print_sizer.py id-card.pdf \
+    examples/sample-id-front.jpg examples/sample-id-back.jpg \
+    --preset id-card --preview id-card-preview.jpg
+```
+
+## Testing
+
+```bash
+python tests/test_document_print_sizer.py   # plain Python, no pytest needed
+# or: pytest tests/
+```
+
+The tests cover CLI help, the ID-card preset, page documents with
+auto-whiten, manual corners, and multi-pair pagination, and verify
+that every output page is A4.
+
+## Privacy
+
+All processing is **fully local**. Images are read from disk, corrected
+in memory, and written as a PDF on the same machine. Nothing is
+uploaded anywhere, and there are no accounts, API keys, or network
+calls. Identity documents should never be sent to a cloud service
+just to resize them.
+
+> ⚠️ Print the PDF at **100% / Actual size**. "Fit to page" or any
+> scaling option will change the card/document size on paper.
 
 ## Use as an agent skill
 
